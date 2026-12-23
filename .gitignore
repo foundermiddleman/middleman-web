@@ -2,8 +2,17 @@
 test_email.php
 composer
 composer.phar
-*.md
 READY_TO_UPLOAD.txt
+CPANEL_DEPLOYMENT_GUIDE.md
+EMAIL_DELIVERABILITY_GUIDE.md
+SPAM_FIX_CHECKLIST.txt
+UPLOAD_CHECKLIST.txt
+QUICK_START.txt
+SMTP_SETUP_INSTRUCTIONS.md
+
+# Keep these documentation files
+!README.md
+!GITHUB_PUSH_INSTRUCTIONS.txt
 
 # Logs
 logs/*.log

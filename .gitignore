@@ -1,0 +1,24 @@
+# Development files
+test_email.php
+composer
+composer.phar
+*.md
+READY_TO_UPLOAD.txt
+
+# Logs
+logs/*.log
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Environment files (if you add them later)
+.env
+
+# Temporary files
+*.tmp
+*.bak
+*~

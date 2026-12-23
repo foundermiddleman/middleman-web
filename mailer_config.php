@@ -14,7 +14,7 @@ use PHPMailer\PHPMailer\Exception;
 define('SMTP_HOST', 'smtp.hostinger.com');
 define('SMTP_PORT', 465);
 define('SMTP_USERNAME', 'sales@middlemancorporates.com');
-define('SMTP_PASSWORD', 'sales@mmc2026');
+define('SMTP_PASSWORD', ''); // TODO: Set this in production via environment variable
 define('SMTP_FROM_EMAIL', 'sales@middlemancorporates.com');
 define('SMTP_FROM_NAME', 'Middleman Corporates');
 

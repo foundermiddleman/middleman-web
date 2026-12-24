@@ -1,8 +1,11 @@
 <?php
 /**
  * Email Configuration using PHPMailer
- * Properly configured SMTP for Hostinger
+ * Credentials loaded from .env file for security
  */
+
+// Load environment variables
+require_once __DIR__ . '/env_loader.php';
 
 // Load PHPMailer
 require_once __DIR__ . '/vendor/autoload.php';
@@ -10,13 +13,13 @@ require_once __DIR__ . '/vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-// SMTP Configuration
-define('SMTP_HOST', 'smtp.hostinger.com');
-define('SMTP_PORT', 465);
-define('SMTP_USERNAME', 'sales@middlemancorporates.com');
-define('SMTP_PASSWORD', ''); // TODO: Set this in production via environment variable
-define('SMTP_FROM_EMAIL', 'sales@middlemancorporates.com');
-define('SMTP_FROM_NAME', 'Middleman Corporates');
+// SMTP Configuration from .env
+define('SMTP_HOST', env('SMTP_HOST', 'smtp.hostinger.com'));
+define('SMTP_PORT', env('SMTP_PORT', 465));
+define('SMTP_USERNAME', env('SMTP_USERNAME', 'sales@middlemancorporates.com'));
+define('SMTP_PASSWORD', env('SMTP_PASSWORD', '')); // Loaded from .env
+define('SMTP_FROM_EMAIL', env('SMTP_FROM_EMAIL', 'sales@middlemancorporates.com'));
+define('SMTP_FROM_NAME', env('SMTP_FROM_NAME', 'Middleman Corporates'));
 
 /**
  * Send email using PHPMailer with SMTP

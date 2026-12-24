@@ -81,7 +81,7 @@
         <div class="border-t border-gray-800 pt-8">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <p class="text-gray-400 text-sm mb-4 md:mb-0">
-                    &copy; <?php echo date('Y'); ?> Middleman Corporates. All rights reserved.
+                    &copy; 2026 Middleman Corporates. All rights reserved.
                 </p>
                 <div class="flex space-x-6 text-sm">
                     <a href="#" class="text-gray-400 hover:text-brand-red transition-colors">Privacy Policy</a>
@@ -108,22 +108,6 @@
         duration: 800,
         once: true,
         offset: 100
-    });
-    
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    
-    mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-    });
-    
-    // Close mobile menu when clicking on a link
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-        });
     });
     
     // Navbar Scroll Effect

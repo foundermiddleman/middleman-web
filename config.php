@@ -3,15 +3,19 @@
  * Middleman Corporates - Configuration File
  * 
  * Central configuration for the entire website
+ * Loads sensitive data from .env file
  */
 
+// Load environment variables
+require_once __DIR__ . '/env_loader.php';
+
 // Site Configuration
-define('SITE_NAME', 'Middleman Corporates');
+define('SITE_NAME', env('SITE_NAME', 'Middleman Corporates'));
 define('SITE_TAGLINE', 'Your Trusted Partner for Corporate Supplies');
-define('SITE_URL', 'https://middlemancorporates.com'); // Update with your domain
-define('SITE_EMAIL', 'sales@middlemancorporates.com');
-define('SITE_PHONE', '+1 (555) 123-4567');
-define('SITE_ADDRESS', '123 Business Avenue, Corporate District');
+define('SITE_URL', env('SITE_URL', 'https://middlemancorporates.com'));
+define('SITE_EMAIL', env('SITE_EMAIL', 'sales@middlemancorporates.com'));
+define('SITE_PHONE', env('SITE_PHONE', '+1 (555) 123-4567'));
+define('SITE_ADDRESS', env('SITE_ADDRESS', '123 Business Avenue, Corporate District'));
 
 // SEO Configuration
 define('SITE_DESCRIPTION', 'Your trusted partner for premium corporate supplies. We connect businesses with leading brands to deliver quality products for all your corporate needs.');
@@ -19,48 +23,19 @@ define('SITE_KEYWORDS', 'corporate supplies, business supplies, corporate giftin
 define('SITE_AUTHOR', 'Middleman Corporates');
 
 // Social Media Links
-define('FACEBOOK_URL', 'https://facebook.com/middlemancorporates');
-define('TWITTER_URL', 'https://twitter.com/middlemancorp');
-define('LINKEDIN_URL', 'https://linkedin.com/company/middleman-corporates');
-define('INSTAGRAM_URL', 'https://instagram.com/middlemancorporates');
+define('FACEBOOK_URL', env('FACEBOOK_URL', 'https://facebook.com/middlemancorporates'));
+define('TWITTER_URL', env('TWITTER_URL', 'https://twitter.com/middlemancorp'));
+define('LINKEDIN_URL', env('LINKEDIN_URL', 'https://linkedin.com/company/middleman-corporates'));
+define('INSTAGRAM_URL', env('INSTAGRAM_URL', 'https://instagram.com/middlemancorporates'));
 
 // Email Configuration
-define('CONTACT_EMAIL', 'sales@middlemancorporates.com');
-define('NEWSLETTER_EMAIL', 'sales@middlemancorporates.com');
+define('CONTACT_EMAIL', env('CONTACT_EMAIL', 'sales@middlemancorporates.com'));
+define('NEWSLETTER_EMAIL', env('NEWSLETTER_EMAIL', 'sales@middlemancorporates.com'));
 define('EMAIL_FROM_NAME', 'Middleman Corporates Website');
 
-// Business Hours
-$business_hours = [
-    'monday' => ['open' => '9:00 AM', 'close' => '6:00 PM'],
-    'tuesday' => ['open' => '9:00 AM', 'close' => '6:00 PM'],
-    'wednesday' => ['open' => '9:00 AM', 'close' => '6:00 PM'],
-    'thursday' => ['open' => '9:00 AM', 'close' => '6:00 PM'],
-    'friday' => ['open' => '9:00 AM', 'close' => '6:00 PM'],
-    'saturday' => ['open' => '10:00 AM', 'close' => '4:00 PM'],
-    'sunday' => ['status' => 'Closed']
-];
-
-// Features/Stats
-$stats = [
-    'products' => '500+',
-    'brands' => '50+',
-    'clients' => '1000+',
-    'satisfaction' => '99%'
-];
-
-// Service Categories
-$service_categories = [
-    'bulk_orders' => 'Bulk Orders',
-    'corporate_gifting' => 'Corporate Gifting',
-    'office_supplies' => 'Office Supplies',
-    'custom_branding' => 'Custom Branding',
-    'inventory_management' => 'Inventory Management',
-    'consultation' => 'Consultation Services'
-];
-
 // Environment
-define('ENVIRONMENT', 'development'); // Change to 'production' when live
-define('DEBUG_MODE', ENVIRONMENT === 'development');
+define('ENVIRONMENT', env('APP_ENV', 'development')); // development or production
+define('DEBUG_MODE', env('APP_DEBUG', ENVIRONMENT === 'development'));
 
 // Error Reporting
 if (DEBUG_MODE) {
@@ -79,8 +54,8 @@ define('ENABLE_CSRF_PROTECTION', true);
 define('SESSION_TIMEOUT', 1800); // 30 minutes
 
 // Logging
-define('LOG_DIRECTORY', __DIR__ . '/logs/');
-define('ENABLE_LOGGING', true);
+define('LOG_DIRECTORY', __DIR__ . '/' . env('LOG_DIRECTORY', 'logs/'));
+define('ENABLE_LOGGING', env('ENABLE_LOGGING', true));
 
 // File Upload (if needed in future)
 define('UPLOAD_MAX_SIZE', 5 * 1024 * 1024); // 5MB

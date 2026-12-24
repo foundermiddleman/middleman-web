@@ -1,33 +1,34 @@
 <!-- Hero Section -->
-<section id="home" class="relative pt-32 md:pt-40 lg:pt-48 pb-24 md:pb-32 lg:pb-40 min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-white">
-    <div class="container mx-auto px-4">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+<section id="home" class="relative pt-24 sm:pt-32 md:pt-40 lg:pt-48 pb-16 sm:pb-24 md:pb-32 lg:pb-40 min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
             <!-- Text Content -->
-            <div class="flex-1 text-center md:text-left" data-aos="fade-right">
-                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-brand-black leading-tight mb-6">
-                    Your Trusted Partner for
-                    <span class="text-brand-red block mt-2">Corporate Supplies</span>
+            <div class="flex-1 text-center md:text-left w-full" data-aos="fade-right">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-brand-black leading-tight mb-4 sm:mb-6">
+                    <span class="block sm:inline">Your Trusted</span>
+                    <span class="block sm:inline"> Partner for</span>
+                    <span class="text-brand-red block mt-1 sm:mt-2">Corporate Supplies</span>
                 </h1>
-                <p class="text-base sm:text-lg md:text-xl text-brand-grey mb-8 max-w-2xl mx-auto md:mx-0">
+                <p class="text-sm sm:text-base md:text-lg lg:text-xl text-brand-grey mb-6 sm:mb-8 max-w-2xl mx-auto md:mx-0">
                     We connect businesses with premium brands to deliver quality products for all your corporate needs. From office essentials to branded merchandise, we've got you covered.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-12">
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start mb-8 sm:mb-12">
                     <a href="#contact" class="btn-primary text-center inline-block">Get a Quote</a>
                     <a href="#products" class="btn-secondary text-center inline-block">View Catalogue</a>
                 </div>
                 
                 <!-- Stats -->
-                <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-12 pt-8 border-t border-gray-200">
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-200">
                     <div class="text-center md:text-left">
-                        <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-red mb-1">500+</div>
+                        <div class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-brand-red mb-1">500+</div>
                         <div class="text-xs sm:text-sm text-brand-grey">Products</div>
                     </div>
                     <div class="text-center md:text-left">
-                        <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-red mb-1">50+</div>
+                        <div class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-brand-red mb-1">50+</div>
                         <div class="text-xs sm:text-sm text-brand-grey">Brands</div>
                     </div>
                     <div class="text-center md:text-left">
-                        <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-red mb-1">1000+</div>
+                        <div class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-brand-red mb-1">1000+</div>
                         <div class="text-xs sm:text-sm text-brand-grey">Happy Clients</div>
                     </div>
                 </div>

@@ -1,3 +1,17 @@
+<?php
+// Fetch active brands from database
+require_once __DIR__ . '/../db_config.php';
+$brands = db_get_all("SELECT * FROM brands WHERE is_active = 1 ORDER BY display_order ASC, name ASC");
+
+// Get unique categories
+$categories = [];
+foreach ($brands as $brand) {
+    if (!empty($brand['category']) && !in_array($brand['category'], $categories)) {
+        $categories[] = $brand['category'];
+    }
+}
+?>
+
 <!-- Brands Section -->
 <section id="brands" class="py-20 bg-white">
     <div class="container mx-auto px-4">
@@ -8,66 +22,61 @@
             </p>
         </div>
         
+        <?php if (!empty($categories)): ?>
         <!-- Brand Categories -->
         <div class="mb-12" data-aos="fade-up">
             <div class="flex flex-wrap justify-center gap-4">
                 <button class="brand-filter-btn active px-6 py-3 rounded-lg font-semibold transition-all" data-category="all">
                     All Brands
                 </button>
-                <button class="brand-filter-btn px-6 py-3 rounded-lg font-semibold transition-all" data-category="office">
-                    Office Supplies
+                <?php foreach ($categories as $cat): ?>
+                <button class="brand-filter-btn px-6 py-3 rounded-lg font-semibold transition-all" data-category="<?php echo htmlspecialchars($cat); ?>">
+                    <?php echo ucfirst(htmlspecialchars($cat)); ?>
                 </button>
-                <button class="brand-filter-btn px-6 py-3 rounded-lg font-semibold transition-all" data-category="tech">
-                    Technology
-                </button>
-                <button class="brand-filter-btn px-6 py-3 rounded-lg font-semibold transition-all" data-category="apparel">
-                    Apparel
-                </button>
-                <button class="brand-filter-btn px-6 py-3 rounded-lg font-semibold transition-all" data-category="gifting">
-                    Corporate Gifting
-                </button>
+                <?php endforeach; ?>
             </div>
         </div>
+        <?php endif; ?>
         
         <!-- Brand Grid -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8" id="brands-grid">
-            <!-- Brand logos would go here -->
-            <?php
-            $brands = [
-                ['name' => 'Parker', 'category' => 'office', 'image' => 'parker.png'],
-                ['name' => 'Montblanc', 'category' => 'office', 'image' => 'montblanc.png'],
-                ['name' => 'Pilot', 'category' => 'office', 'image' => 'pilot.png'],
-                ['name' => 'HP', 'category' => 'tech', 'image' => 'hp.png'],
-                ['name' => 'Dell', 'category' => 'tech', 'image' => 'dell.png'],
-                ['name' => 'Lenovo', 'category' => 'tech', 'image' => 'lenovo.png'],
-                ['name' => 'Canon', 'category' => 'tech', 'image' => 'canon.png'],
-                ['name' => 'Epson', 'category' => 'tech', 'image' => 'epson.png'],
-                ['name' => 'Nike', 'category' => 'apparel', 'image' => 'nike.png'],
-                ['name' => 'Adidas', 'category' => 'apparel', 'image' => 'adidas.png'],
-                ['name' => 'Uniqlo', 'category' => 'apparel', 'image' => 'uniqlo.png'],
-                ['name' => 'Moleskine', 'category' => 'gifting', 'image' => 'moleskine.png'],
-                ['name' => 'Swarovski', 'category' => 'gifting', 'image' => 'swarovski.png'],
-                ['name' => 'Godiva', 'category' => 'gifting', 'image' => 'godiva.png'],
-                ['name' => 'Tumi', 'category' => 'gifting', 'image' => 'tumi.png'],
-            ];
-            
-            foreach ($brands as $index => $brand) {
-                $delay = ($index % 5) * 100;
-                echo "
-                <div class='brand-card bg-gray-50 p-8 rounded-xl card-hover flex items-center justify-center' 
-                     data-category='{$brand['category']}' 
-                     data-aos='fade-up' 
-                     data-aos-delay='{$delay}'>
-                    <div class='text-center'>
-                        <div class='w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md'>
-                            <span class='text-2xl font-bold text-brand-black'>{$brand['name'][0]}</span>
-                        </div>
-                        <h4 class='text-lg font-semibold text-brand-black'>{$brand['name']}</h4>
-                    </div>
-                </div>
-                ";
-            }
+            <?php 
+            if (!empty($brands)):
+                foreach ($brands as $index => $brand):
+                    $delay = ($index % 5) * 100;
+                    $category = htmlspecialchars($brand['category'] ?? 'other');
             ?>
+            <div class='brand-card bg-gray-50 p-8 rounded-xl card-hover flex items-center justify-center' 
+                 data-category='<?php echo $category; ?>' 
+                 data-aos='fade-up' 
+                 data-aos-delay='<?php echo $delay; ?>'>
+                <div class='text-center'>
+                    <?php if (!empty($brand['logo_url'])): ?>
+                        <div class='w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md p-4'>
+                            <img src='<?php echo htmlspecialchars($brand['logo_url']); ?>' 
+                                 alt='<?php echo htmlspecialchars($brand['name']); ?>' 
+                                 class='max-w-full max-h-full object-contain'
+                                 onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'text-2xl font-bold text-brand-black\'><?php echo htmlspecialchars(substr($brand['name'], 0, 1)); ?></span>';">
+                        </div>
+                    <?php else: ?>
+                        <div class='w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-md'>
+                            <span class='text-2xl font-bold text-brand-black'><?php echo htmlspecialchars(substr($brand['name'], 0, 1)); ?></span>
+                        </div>
+                    <?php endif; ?>
+                    <h4 class='text-lg font-semibold text-brand-black'><?php echo htmlspecialchars($brand['name']); ?></h4>
+                    <?php if (!empty($brand['description'])): ?>
+                    <p class='text-xs text-brand-grey mt-2'><?php echo htmlspecialchars(substr($brand['description'], 0, 50)) . (strlen($brand['description']) > 50 ? '...' : ''); ?></p>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <?php 
+                endforeach;
+            else:
+            ?>
+            <div class="col-span-full text-center py-12">
+                <p class="text-brand-grey text-lg">No brands available at the moment.</p>
+            </div>
+            <?php endif; ?>
         </div>
         
         <!-- CTA -->

@@ -14,6 +14,9 @@ SMTP_SETUP_INSTRUCTIONS.md
 !README.md
 !GITHUB_PUSH_INSTRUCTIONS.txt
 
+# Environment files - NEVER COMMIT!
+.env
+
 # Logs
 logs/*.log
 
@@ -23,9 +26,6 @@ logs/*.log
 # IDE
 .vscode/
 .idea/
-
-# Environment files (if you add them later)
-.env
 
 # Temporary files
 *.tmp

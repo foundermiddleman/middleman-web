@@ -15,24 +15,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Meta Tags -->
-    <title>Middleman Corporates | Premium Corporate Supplies & Brand Solutions</title>
-    <meta name="description" content="<?php echo $config['site_description']; ?>">
-    <meta name="keywords" content="corporate supplies, business supplies, corporate gifting, branded products, wholesale corporate supplies">
+    <title><?php echo $page_seo['title']; ?></title>
+    <meta name="description" content="<?php echo $page_seo['description']; ?>">
+    <meta name="keywords" content="<?php echo $page_seo['keywords']; ?>">
     <meta name="author" content="Middleman Corporates">
+    <link rel="canonical" href="<?php echo $current_url; ?>">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="<?php echo 'https://' . $_SERVER['HTTP_HOST']; ?>">
-    <meta property="og:title" content="Middleman Corporates | Premium Corporate Supplies">
-    <meta property="og:description" content="<?php echo $config['site_description']; ?>">
-    <meta property="og:image" content="<?php echo 'https://' . $_SERVER['HTTP_HOST'] . '/middleman'; ?>/logo/middleman_horizontal.png">
+    <meta property="og:url" content="<?php echo $current_url; ?>">
+    <meta property="og:title" content="<?php echo $page_seo['title']; ?>">
+    <meta property="og:description" content="<?php echo $page_seo['description']; ?>">
+    <meta property="og:image" content="<?php echo FULL_URL; ?>/logo/middleman_horizontal.png">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="<?php echo 'https://' . $_SERVER['HTTP_HOST']; ?>">
-    <meta property="twitter:title" content="Middleman Corporates | Premium Corporate Supplies">
-    <meta property="twitter:description" content="<?php echo $config['site_description']; ?>">
-    <meta property="twitter:image" content="<?php echo 'https://' . $_SERVER['HTTP_HOST'] . '/middleman'; ?>/logo/middleman_horizontal.png">
+    <meta property="twitter:url" content="<?php echo $current_url; ?>">
+    <meta property="twitter:title" content="<?php echo $page_seo['title']; ?>">
+    <meta property="twitter:description" content="<?php echo $page_seo['description']; ?>">
+    <meta property="twitter:image" content="<?php echo FULL_URL; ?>/logo/middleman_horizontal.png">
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    <?php echo json_encode($schemas['organization'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
+    </script>
+    <script type="application/ld+json">
+    <?php echo json_encode($schemas['page'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
+    </script>
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="logo/favicon.ico">
@@ -259,18 +268,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
         <div class="flex justify-between items-center">
             <!-- Logo -->
-            <a href="#home" class="flex items-center z-40">
-                <img src="logo/middleman_horizontal.svg" alt="Middleman Corporates" class="h-8 sm:h-10 md:h-12 lg:h-14 w-auto transition-all duration-300">
+            <a href="<?php echo get_url('index.php'); ?>" class="flex items-center z-40">
+                <img src="<?php echo asset_url('logo/middleman_horizontal.svg'); ?>" alt="Middleman Corporates" class="h-8 sm:h-10 md:h-12 lg:h-14 w-auto transition-all duration-300">
             </a>
             
             <!-- Desktop Menu -->
             <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center">
-                <a href="#home" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Home</a>
-                <a href="#about" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">About</a>
-                <a href="#services" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Services</a>
-                <a href="#brands" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Brands</a>
-                <a href="#products" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Products</a>
-                <a href="#contact" class="bg-brand-red text-white px-4 xl:px-6 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all text-sm xl:text-base">Contact Us</a>
+                <a href="<?php echo get_url('index.php'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Home</a>
+                <a href="<?php echo get_url('/about'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">About</a>
+                <a href="<?php echo get_url('/services-page'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Services</a>
+                <a href="<?php echo get_url('/brands'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Brands</a>
+                <a href="<?php echo get_url('/products'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Products</a>
+                <a href="<?php echo get_url('/blogs'); ?>" class="text-brand-black hover:text-brand-red transition-colors font-medium text-sm xl:text-base">Blog</a>
+                <a href="<?php echo get_url('/contact'); ?>" class="bg-brand-red text-white px-4 xl:px-6 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all text-sm xl:text-base">Contact Us</a>
             </div>
             
             <!-- Mobile Menu Button -->
@@ -297,37 +307,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             
             <!-- Menu Items -->
             <div class="flex-1 flex flex-col justify-center px-6 py-8 space-y-2">
-                <a href="#home" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('index.php'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>Home</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
-                <a href="#about" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('/about'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>About</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
-                <a href="#services" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('/services-page'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>Services</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
-                <a href="#brands" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('/brands'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>Brands</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
-                <a href="#products" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('/products'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>Products</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </a>
-                <a href="#contact" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                <a href="<?php echo get_url('/blogs'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
+                    <span>Blog</span>
+                    <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+                <a href="<?php echo get_url('/contact'); ?>" class="mobile-menu-item text-white hover:text-brand-red transition-all duration-300 font-semibold text-2xl py-4 border-b border-gray-700 flex items-center justify-between group">
                     <span>Contact</span>
                     <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -337,11 +353,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             
             <!-- Menu Footer -->
             <div class="px-6 py-8 border-t border-gray-700">
-                <a href="#contact" class="block w-full bg-brand-red text-white text-center px-6 py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105">
+                <a href="<?php echo get_url('/contact'); ?>" class="block w-full bg-brand-red text-white text-center px-6 py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105">
                     Get a Quote
                 </a>
                 <div class="mt-6 text-center text-gray-400 text-sm">
-                    <p>© 2026 Middleman Corporates</p>
+                    <p>© <?php echo date('Y'); ?> Middleman Corporates</p>
                 </div>
             </div>
         </div>
@@ -418,6 +434,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
     #mobile-menu.active .mobile-menu-item:nth-child(6) {
         transition-delay: 0.35s;
+    }
+    
+    #mobile-menu.active .mobile-menu-item:nth-child(7) {
+        transition-delay: 0.4s;
     }
     
     /* Prevent body scroll when menu is open */

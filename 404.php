@@ -1,6 +1,8 @@
 <?php
 http_response_code(404);
+require_once 'path_config.php';
 require_once 'config.php';
+require_once 'seo_config.php';
 
 $config = [
     'site_name' => SITE_NAME,
@@ -10,35 +12,11 @@ $config = [
     'address' => SITE_ADDRESS
 ];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Page Not Found | Middleman Corporates</title>
-    <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { font-family: 'Poppins', sans-serif; }
-    </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-black': '#0A0B0B',
-                        'brand-red': '#DD101B',
-                        'brand-grey': '#6E6E6E',
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-gray-50">
-    <div class="min-h-screen flex items-center justify-center px-4">
-        <div class="max-w-2xl w-full text-center">
+<?php include 'includes/header.php'; ?>
+
+<!-- 404 Content -->
+<div class="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div class="max-w-2xl w-full text-center">
             <div class="mb-8">
                 <img src="/logo/middleman_horizontal.svg" alt="Middleman Corporates" class="h-12 mx-auto mb-12">
             </div>
@@ -71,5 +49,6 @@ $config = [
             </div>
         </div>
     </div>
-</body>
-</html>
+</div>
+
+<?php include 'includes/footer.php'; ?>

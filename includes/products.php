@@ -45,7 +45,7 @@ $products = db_get_all("SELECT * FROM products WHERE is_active = 1 ORDER BY disp
                 </ul>
                 <?php endif; ?>
                 
-                <a href='#contact' class='text-brand-red font-semibold hover:text-brand-black transition-colors inline-flex items-center'>
+                <a href='<?php echo get_url('/contact'); ?>' class='text-brand-red font-semibold hover:text-brand-black transition-colors inline-flex items-center'>
                     Request Catalogue
                     <svg class='w-4 h-4 ml-2' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                         <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 5l7 7-7 7'></path>
@@ -71,10 +71,13 @@ $products = db_get_all("SELECT * FROM products WHERE is_active = 1 ORDER BY disp
                 Download our comprehensive product catalogue or get in touch with our team for personalized recommendations.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#contact" class="bg-brand-red text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:bg-opacity-90 hover:shadow-lg hover:scale-105">
-                    Request Catalogue
+                <a href="<?php echo get_url('/products'); ?>" class="inline-flex items-center bg-brand-red text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:bg-opacity-90 hover:shadow-lg hover:scale-105">
+                    View All Products
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
                 </a>
-                <a href="#contact" class="bg-white text-brand-black px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:bg-gray-100">
+                <a href="<?php echo get_url('/contact'); ?>" class="bg-white text-brand-black px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:bg-gray-100">
                     Get Custom Quote
                 </a>
             </div>

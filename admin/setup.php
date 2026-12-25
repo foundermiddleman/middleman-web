@@ -24,13 +24,17 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS admin_users (
 $pdo->exec("CREATE TABLE IF NOT EXISTS services (
     id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
+    slug VARCHAR(200) UNIQUE NOT NULL,
     description TEXT,
+    content LONGTEXT,
     icon_svg TEXT,
     features JSON,
     display_order INT DEFAULT 0,
     is_active TINYINT(1) DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_slug (slug),
+    INDEX idx_is_active (is_active)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
 // Brands Table
@@ -79,6 +83,29 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS contact_submissions (
     INDEX idx_status (status),
     INDEX idx_email (email),
     INDEX idx_submitted_at (submitted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+// Blog Posts Table
+$pdo->exec("CREATE TABLE IF NOT EXISTS blog_posts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) UNIQUE NOT NULL,
+    excerpt TEXT,
+    content LONGTEXT NOT NULL,
+    featured_image VARCHAR(255),
+    author VARCHAR(100) DEFAULT 'Admin',
+    category VARCHAR(100),
+    tags TEXT,
+    meta_description TEXT,
+    is_published TINYINT(1) DEFAULT 0,
+    published_at TIMESTAMP NULL,
+    views INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_slug (slug),
+    INDEX idx_category (category),
+    INDEX idx_is_published (is_published),
+    INDEX idx_published_at (published_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
 // Admin Sessions Table

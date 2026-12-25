@@ -61,5 +61,15 @@
                 </p>
             </div>
         </div>
+        
+        <!-- View More Button -->
+        <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="500">
+            <a href="<?php echo get_url('/about'); ?>" class="inline-flex items-center bg-brand-red text-white px-8 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105">
+                Learn More About Us
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        </div>
     </div>
 </section>

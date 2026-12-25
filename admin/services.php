@@ -13,18 +13,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         if ($post_action === 'add' || $post_action === 'edit') {
             $title = trim($_POST['title'] ?? '');
+            $slug = trim($_POST['slug'] ?? '');
             $description = trim($_POST['description'] ?? '');
+            $content = trim($_POST['content'] ?? '');
             $icon_svg = trim($_POST['icon_svg'] ?? '');
             $features = $_POST['features'] ?? [];
             $display_order = intval($_POST['display_order'] ?? 0);
             $is_active = isset($_POST['is_active']) ? 1 : 0;
+            
+            // Auto-generate slug if empty
+            if (empty($slug)) {
+                $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $title), '-'));
+            }
             
             // Filter empty features
             $features = array_filter($features, function($v) { return !empty(trim($v)); });
             
             $data = [
                 'title' => $title,
+                'slug' => $slug,
                 'description' => $description,
+                'content' => $content,
                 'icon_svg' => $icon_svg,
                 'features' => json_encode(array_values($features)),
                 'display_order' => $display_order,
@@ -32,9 +41,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
             
             if ($post_action === 'add') {
-                db_insert('services', $data);
-                $message = 'Service added successfully!';
-                $action = 'list';
+                try {
+                    db_insert('services', $data);
+                    $message = 'Service added successfully!';
+                    $action = 'list';
+                } catch (Exception $e) {
+                    $message = 'Error: ' . $e->getMessage();
+                }
             } else {
                 $edit_id = $_POST['id'];
                 db_update('services', $data, 'id = ?', [$edit_id]);
@@ -72,10 +85,110 @@ $services = db_get_all("SELECT * FROM services ORDER BY display_order ASC, id DE
     <title>Manage Services - Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Quill Rich Text Editor (No API key required) -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    
+    <!-- Poppins Font for Editor -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         body { font-family: 'Inter', sans-serif; }
         .card-hover { transition: all 0.3s ease; }
         .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        /* Quill Editor Styling */
+        #editor-container {
+            height: 400px;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+        .ql-toolbar {
+            border-top-left-radius: 0.375rem;
+            border-top-right-radius: 0.375rem;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .ql-container {
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 15px;
+            line-height: 1.7;
+            border-bottom-left-radius: 0.375rem;
+            border-bottom-right-radius: 0.375rem;
+        }
+        .ql-editor {
+            font-family: 'Poppins', sans-serif !important;
+            color: #6E6E6E;
+        }
+        .ql-editor h2 {
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 2em;
+            font-weight: 700;
+            color: #0A0B0B;
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+            line-height: 1.3;
+        }
+        .ql-editor h3 {
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #0A0B0B;
+            margin-top: 0.8em;
+            margin-bottom: 0.4em;
+        }
+        .ql-editor h4 {
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 1.25em;
+            font-weight: 600;
+            color: #0A0B0B;
+            margin-top: 0.6em;
+            margin-bottom: 0.3em;
+        }
+        .ql-editor p {
+            font-family: 'Poppins', sans-serif !important;
+            margin-bottom: 1em;
+            line-height: 1.7;
+        }
+        .ql-editor strong {
+            font-weight: 600;
+            color: #0A0B0B;
+        }
+        .ql-editor a {
+            color: #DD101B;
+            text-decoration: underline;
+        }
+        .ql-editor blockquote {
+            border-left: 4px solid #DD101B;
+            padding-left: 1em;
+            margin: 1em 0;
+            font-style: italic;
+        }
+        .ql-editor ul, .ql-editor ol {
+            padding-left: 1.5em;
+        }
+        .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+        .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before {
+            content: 'Heading 2' !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+        .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+        .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before {
+            content: 'Heading 3' !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+        .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="4"]::before,
+        .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="4"]::before {
+            content: 'Heading 4' !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+        .ql-snow .ql-picker.ql-header .ql-picker-label:not([data-value])::before,
+        .ql-snow .ql-picker.ql-header .ql-picker-item:not([data-value])::before {
+            content: 'Normal' !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -261,14 +374,31 @@ $services = db_get_all("SELECT * FROM services ORDER BY display_order ASC, id DE
                     
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Title *</label>
-                        <input type="text" name="title" required value="<?php echo htmlspecialchars($service['title'] ?? ''); ?>"
-                               class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500">
+                        <input type="text" name="title" id="service-title" required value="<?php echo htmlspecialchars($service['title'] ?? ''); ?>"
+                               class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500"
+                               onkeyup="generateSlug()">
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Description *</label>
+                        <label class="block text-sm font-medium text-gray-700">URL Slug *</label>
+                        <input type="text" name="slug" id="service-slug" required value="<?php echo htmlspecialchars($service['slug'] ?? ''); ?>"
+                               class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500"
+                               pattern="[a-z0-9-]+" placeholder="service-name">
+                        <p class="mt-1 text-xs text-gray-500">URL-friendly name (lowercase, hyphens only). Will be auto-generated from title if left empty.</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Short Description *</label>
                         <textarea name="description" rows="3" required
                                   class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500"><?php echo htmlspecialchars($service['description'] ?? ''); ?></textarea>
+                        <p class="mt-1 text-xs text-gray-500">Brief description shown on service cards and listing pages</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Page Content</label>
+                        <div id="editor-container"></div>
+                        <textarea name="content" id="service-content" style="display:none;"><?php echo htmlspecialchars($service['content'] ?? ''); ?></textarea>
+                        <p class="mt-2 text-xs text-gray-500">Detailed formatted content for the dedicated service page. Use the editor toolbar for formatting.</p>
                     </div>
                     
                     <div>
@@ -321,6 +451,35 @@ $services = db_get_all("SELECT * FROM services ORDER BY display_order ASC, id DE
     </div>
     
     <script>
+    // Initialize Quill Rich Text Editor
+    var quill = new Quill('#editor-container', {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                [{ 'header': [2, 3, 4, false] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                [{ 'align': [] }],
+                ['link', 'image'],
+                ['blockquote', 'code-block'],
+                ['clean']
+            ]
+        },
+        placeholder: 'Enter detailed content for the service page...'
+    });
+    
+    // Load existing content
+    var existingContent = document.getElementById('service-content').value;
+    if (existingContent) {
+        quill.root.innerHTML = existingContent;
+    }
+    
+    // Update hidden textarea on form submit
+    document.querySelector('form').onsubmit = function() {
+        document.getElementById('service-content').value = quill.root.innerHTML;
+    };
+    
     function addFeature() {
         const list = document.getElementById('features-list');
         const count = list.querySelectorAll('input').length + 1;
@@ -331,6 +490,27 @@ $services = db_get_all("SELECT * FROM services ORDER BY display_order ASC, id DE
         input.className = 'block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500';
         list.appendChild(input);
     }
+    
+    function generateSlug() {
+        const title = document.getElementById('service-title').value;
+        const slugField = document.getElementById('service-slug');
+        
+        // Only auto-generate if slug field is empty or was auto-generated
+        if (!slugField.dataset.manuallyEdited) {
+            const slug = title
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .trim();
+            slugField.value = slug;
+        }
+    }
+    
+    // Mark slug as manually edited if user types in it
+    document.getElementById('service-slug')?.addEventListener('input', function() {
+        this.dataset.manuallyEdited = 'true';
+    });
     </script>
     
     <?php include 'delete_modal.php'; ?>

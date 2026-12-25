@@ -1,6 +1,8 @@
 <?php
 // Load configuration
+require_once 'path_config.php';
 require_once 'config.php';
+require_once 'seo_config.php';
 
 // Legacy config array for backward compatibility
 $config = [
@@ -18,6 +20,7 @@ include 'includes/about.php';
 include 'includes/services.php';
 include 'includes/brands.php';
 include 'includes/products.php';
+include 'includes/blog.php';
 include 'includes/cta.php';
 include 'includes/contact.php';
 include 'includes/footer.php';

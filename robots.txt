@@ -1,9 +1,21 @@
 User-agent: *
 Allow: /
 
-# Disallow admin and log directories
+# Disallow admin and sensitive directories
+Disallow: /admin/
 Disallow: /logs/
 Disallow: /includes/
+Disallow: /uploads/
 
-# Sitemap
-Sitemap: https://yourdomain.com/sitemap.xml
+# Allow specific public files
+Allow: /uploads/*.jpg
+Allow: /uploads/*.jpeg
+Allow: /uploads/*.png
+Allow: /uploads/*.gif
+Allow: /uploads/*.webp
+
+# Sitemap (Dynamic - updates automatically)
+Sitemap: https://yourdomain.com/sitemap.php
+
+# Crawl Delay (optional, adjust if needed)
+# Crawl-delay: 1

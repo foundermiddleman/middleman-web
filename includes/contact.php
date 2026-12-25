@@ -167,11 +167,17 @@
                         
                         <!-- Submit Button -->
                         <button 
-                            type="submit" 
-                            class="w-full btn-primary flex items-center justify-center">
-                            Send Message
-                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            type="submit"
+                            id="submitBtn" 
+                            class="w-full btn-primary flex items-center justify-center relative">
+                            <span id="btnText">Send Message</span>
+                            <svg id="btnArrow" class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                            <!-- Loader (Hidden by default) -->
+                            <svg id="btnLoader" class="hidden w-5 h-5 ml-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                         </button>
                     </form>
@@ -192,3 +198,75 @@
         </div>
     </div>
 </section>
+
+<script>
+// Contact Form Submission with Loader
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnArrow = document.getElementById('btnArrow');
+    const btnLoader = document.getElementById('btnLoader');
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+    
+    // Show loader, disable button
+    submitBtn.disabled = true;
+    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+    btnText.textContent = 'Sending...';
+    btnArrow.classList.add('hidden');
+    btnLoader.classList.remove('hidden');
+    
+    // Hide previous messages
+    successMessage.classList.add('hidden');
+    errorMessage.classList.add('hidden');
+    
+    // Prepare form data
+    const formData = new FormData(form);
+    
+    // Submit form via fetch
+    fetch(form.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Reset button
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        btnText.textContent = 'Send Message';
+        btnArrow.classList.remove('hidden');
+        btnLoader.classList.add('hidden');
+        
+        if (data.success) {
+            // Show success message
+            successMessage.classList.remove('hidden');
+            form.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            // Show error message
+            errorMessage.classList.remove('hidden');
+            if (data.message) {
+                errorMessage.querySelector('p:last-child').textContent = data.message;
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        
+        // Reset button
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        btnText.textContent = 'Send Message';
+        btnArrow.classList.remove('hidden');
+        btnLoader.classList.add('hidden');
+        
+        // Show error message
+        errorMessage.classList.remove('hidden');
+    });
+});
+</script>
